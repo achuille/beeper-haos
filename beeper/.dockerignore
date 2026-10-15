@@ -1,0 +1,5 @@
+**
+!Dockerfile
+!artifacts.json
+!validate_binaries.py
+!launcher.py
