@@ -1,0 +1,30 @@
+name: Source checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: source-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install development-only YAML parser
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Compile Python
+        run: .venv/bin/python -m compileall -q beeper tests
+      - name: Test controller, artifacts and lifecycle with fake processes
+        run: .venv/bin/python -m unittest discover -s beeper/tests -v
+      - name: Check repository metadata and security invariants
+        run: .venv/bin/python -m unittest discover -s tests -v
+# No image build, upstream binary execution, telemetry, login or publishing.
