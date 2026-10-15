@@ -1,0 +1,7 @@
+configuration:
+  onboarding:
+    name: Connexion manuelle temporaire
+    description: >-
+      Active le contrôleur stdin réservé aux administrateurs pour la connexion par
+      e-mail et la vérification. Désactiver puis redémarrer après la configuration.
+      Ne jamais saisir de secret dans ces options.

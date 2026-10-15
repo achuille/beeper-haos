@@ -1,0 +1,6 @@
+configuration:
+  onboarding:
+    name: Temporary manual onboarding
+    description: >-
+      Enable the admin-only stdin controller for email login and device verification.
+      Disable it and restart after setup. Never put credentials in these options.

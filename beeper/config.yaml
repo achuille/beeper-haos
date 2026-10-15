@@ -1,0 +1,27 @@
+name: "Beeper Headless — Experimental"
+version: "0.1.1"
+slug: "beeper_headless"
+url: "https://github.com/achuille/beeper-haos"
+description: "Private headless Beeper Server with optional stdin onboarding"
+arch:
+  - amd64
+startup: application
+boot: manual
+init: true
+stdin: true
+timeout: 90
+backup: cold
+backup_exclude:
+  - "*_beeper_headless/beeper_runtime_cache"
+tmpfs: false
+stage: experimental
+apparmor: true
+host_network: false
+hassio_api: false
+homeassistant_api: false
+docker_api: false
+ingress: false
+options:
+  onboarding: false
+schema:
+  onboarding: bool

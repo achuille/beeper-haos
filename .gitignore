@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.log
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+/data/
+/cache/
+/downloads/
+/vendor/
+/bin/
+beeper/beeper
+beeper/beeper-server

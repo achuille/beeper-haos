@@ -1,0 +1,102 @@
+{
+  "status": "experimental-source-tested-build-and-haos-unvalidated",
+  "architecture": "amd64",
+  "base": {
+    "image": "debian:trixie-slim",
+    "digest": "sha256:918311b7b6c4c6f68b232ba516584925f6c78ad82b6fd534b98979df6438e483",
+    "platform": "linux/amd64",
+    "registry_manifest_verified": true,
+    "source": "https://github.com/docker-library/repo-info/blob/master/repos/debian/remote/trixie-slim.md"
+  },
+  "server": {
+    "channel": "stable",
+    "environment": "production",
+    "version": "4.3.176",
+    "url": "https://beeper-desktop.download.beeper.com/builds/beeper-server-4.3.176-linux-x64.tar.gz",
+    "archive_sha256": "3fc81d31ccc79f275913ebb71c0d81c5f6f071f1a96dc5d6299a32f1d7a24f83",
+    "binary_sha256": "cb87216acb36c61363b56a88b00cd1899bba3112303745e54b675c4381ae3f36",
+    "license_verified": false,
+    "shared_libraries_verified": "outer ELF checked on Debian 13; full payload/HAOS unverified",
+    "feed": "https://api.beeper.com/desktop/update-feed.json?bundleID=com.automattic.beeper.server&platform=linux&channel=stable&arch=x64",
+    "archive_bytes": 190861662,
+    "publisher_sha512_base64": "oSAPguvIyDY/hH8q3xE9SpjFQeaQ7MtMXih0GvDGSuDhYJ5pd19pwJC4mzklxnYFwtBmP4cb/6j3uOshaddhRw==",
+    "archive_entry": "beeper-server-4.3.176-linux-x64/beeper-server",
+    "binary_bytes": 274730176,
+    "license_status": "No Server license notice found in outer archive or app package.json. Component licenses do not establish Server redistribution rights. Source-only delivery."
+  },
+  "cli": {
+    "version": "0.6.2",
+    "url": "https://github.com/beeper/cli/releases/download/v0.6.2/beeper-cli-0.6.2-linux-x64.tar.gz",
+    "archive_sha256": "a881e1d2bc91e31218b251716644ec5f8d161d5ccb30e7eab66cf2ba6410511d",
+    "binary_sha256": "723cc3a6c556fa21b6ba11db8377d6a29776aca1660da48f0072883d6452ae3d",
+    "archive_entry": "./bin/beeper",
+    "license": "MIT",
+    "source": "https://github.com/beeper/cli/releases/tag/v0.6.2",
+    "archive_bytes": 95226985,
+    "binary_bytes": 154019968,
+    "license_source": "https://github.com/beeper/cli/blob/v0.6.2/packages/cli/LICENSE",
+    "license_notice": "Copyright 2026 beeperdesktop\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n",
+    "license_notice_sha256": "ca400cb9301d104a6d3289da32d2fa4c5f3fb6dc395e817b706b344d956cf0cd"
+  },
+  "checks": {
+    "syntax": "passed",
+    "unit_tests": "36 controller/artifact/fake-process tests passed; repository checks recorded in TESTING.md",
+    "docker_build": "not-run: no Docker/Podman/Buildah available",
+    "runtime_amd64": "not validated: 2026-10-15 pinned Server download rejected HTTP 403 / Cloudflare 1010",
+    "haos_onboarding": "not-run",
+    "authenticated_ready": "not-run",
+    "reboot_persistence": "not-run",
+    "idle_resource_measurement": "not measured: Server archive unavailable in current test environment; authenticated sync also untested",
+    "cli_version": "passed: @beeper/cli/0.6.2 linux-x64 node-v24.3.0",
+    "outer_elf_and_ldd": "passed on cloud Debian 13",
+    "publisher_integrity": "Server feed SHA-512 and CLI GitHub release SHA-256 matched",
+    "yaml": "parsed with PyYAML; no ports, host privileges, external mounts or HA APIs",
+    "prepare_helper": "passed using previously publisher-verified official archives; duplicate network transfer mocked",
+    "download_helper": "size/hash positive and negative tests passed with mocked HTTPS response",
+    "docker_cli_cache_warmup": "Direct official CLI --version passed again on 2026-10-15; candidate Docker build untested",
+    "process_cleanup": "No old exact test process observed in current cloud environment; no Server runtime started on 2026-10-15",
+    "repository_invariants": "10 passed with PyYAML 6.0.3; not full Supervisor schema validation",
+    "readonly_cli_cache": "passed 2026-10-15: --version exit 0, no stderr, file sizes/mtimes unchanged"
+  },
+  "verified_at_utc": "2026-10-14",
+  "dependencies": {
+    "outer_elf": [
+      "libc6",
+      "libstdc++6",
+      "libgcc-s1"
+    ],
+    "bootstrap_tools": [
+      "tar",
+      "gzip"
+    ],
+    "controller_and_tls": [
+      "python3",
+      "ca-certificates"
+    ],
+    "payload_note": "Server bundles native modules and libraries; keytar declares libsecret/glib dependencies but headless use is not established. Do not add GUI services blindly. Full-container runtime validation required."
+  },
+  "cache_design": {
+    "server": "/data/beeper_runtime_cache; version/hash-keyed; excluded from cold backups",
+    "cli": "/opt/beeper/cli-cache; candidate build-time warmup with --version; actual image build not run",
+    "tmpfs": false
+  },
+  "disk_observations": {
+    "server_payload_file_bytes": 385168613,
+    "cli_payload_file_bytes": 254832670,
+    "image_size": "not measured",
+    "authenticated_ram": "not measured",
+    "file_byte_method": "apparent file sizes with symlink targets followed; not allocated blocks",
+    "cli_regular_file_bytes_2026_10_15": 254687871,
+    "cli_regular_file_count_2026_10_15": 46214,
+    "cli_symlink_count_2026_10_15": 56,
+    "cli_cache_allocated_bytes_2026_10_15": 423718912,
+    "allocated_bytes_scope": "du -s -B1 on cloud filesystem; not Docker image or HAOS measurement"
+  },
+  "telemetry": {
+    "analytics": "https://es.beeper-tools.com/",
+    "errors": "https://o248881.ingest.us.sentry.io/",
+    "supported_complete_headless_opt_out": "not established",
+    "runtime_test": "No complete runtime benchmark available; upstream telemetry remains present"
+  },
+  "feed_rechecked_at_utc": "2026-10-15"
+}
