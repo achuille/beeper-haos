@@ -1,27 +1,39 @@
-# Sécurité
+# Security
 
-Projet expérimental, sans garantie de disponibilité ni d'aptitude à la production.
-Les tests de défense du contrôleur ne remplacent pas un audit de Beeper Server.
+Beeper Headless is experimental. Keep it off production systems. The tests
+cover the launcher and its input checks. Beeper Server itself hasn't been
+audited as part of this project.
 
-## Modèle de confiance
+## Who can sign in
 
-- Seuls les administrateurs Home Assistant peuvent appeler le stdin de l'app.
-  Il permet la connexion au compte Beeper : garder l'accès administrateur privé.
-- Les exécutables officiels épinglés sont du code de confiance exécuté localement.
-  Les contrôles d'intégrité détectent un changement ; ils ne constituent pas un audit.
-- Aucun accès API HA/Supervisor/Docker, port exposé ou réseau hôte n'est demandé.
-  Le port 23373 écoute seulement la boucle locale du conteneur.
-- Une confirmation SAS exige la comparaison humaine avec un appareil déjà fiable.
-- Les sauvegardes, données d'authentification, journaux upstream et diagnostics
-  peuvent contenir des informations sensibles. Ne pas les publier.
-- Le Server conserve sa télémétrie upstream ; voir `beeper/DOCS.md`.
+Home Assistant administrators can send commands to the app through standard
+input while `onboarding` is on. Those commands can sign in to a Beeper
+account. Restrict administrator access and turn off `onboarding` after setup.
 
-Ne jamais inclure d'e-mail personnel, code, jeton, clé de récupération, données
-`/data`, cache ou journal brut dans une issue ou une pull request. Fournir seulement
-un cas reproductible avec des valeurs fictives, versions et messages expurgés.
-Pour une faille sensible, utiliser le canal privé de signalement GitHub du dépôt
-s'il est disponible ; sinon demander un canal privé sans publier les détails.
+Always compare the verification emojis or numbers yourself with those on
+a trusted Beeper device. Never automate confirmation.
 
-Toute exposition réseau, intégration HA authentifiée ou augmentation de privilèges
-nécessite une conception et une revue distinctes. Ne pas élargir les permissions
-pour masquer une erreur liée à un environnement de test.
+## What the app can access
+
+The Beeper API listens on port 23373 on the container's loopback interface.
+The app doesn't publish ports, use the host network or request access to
+the Home Assistant, Supervisor or Docker APIs.
+
+The build checks the official Beeper downloads against pinned checksums.
+This detects changes to the files. You still have to trust the software
+you run. Beeper may [send telemetry](beeper/DOCS.md#telemetry).
+
+Changes that expose the API, connect to Home Assistant with credentials
+or grant extra privileges need a separate design review. If a test fails,
+investigate the cause before changing permissions.
+
+## Reporting a problem
+
+For a sensitive vulnerability, use GitHub's private vulnerability reporting
+option if the repository has it enabled. Otherwise, ask for a private way
+to contact the maintainer and leave the details out of the public request.
+
+For a public issue or pull request, include the versions, steps to reproduce
+with dummy values and a redacted error message. Keep email addresses,
+sign-in codes, tokens and recovery keys private. Don't upload backups,
+`/data`, caches, raw logs or diagnostic dumps. They can contain credentials.

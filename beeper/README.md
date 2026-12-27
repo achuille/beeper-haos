@@ -1,16 +1,22 @@
-# Beeper Headless — expérimental
+# Beeper Headless
 
-Beeper Server officiel, amd64, API accessible uniquement dans son conteneur.
-Aucun accès à Home Assistant, au réseau hôte ou à Docker. Aucun compte n'est créé.
+Run the official Beeper Server on an amd64 Home Assistant OS machine without
+Beeper Desktop. You'll need an existing Beeper account.
 
-**Installation HAOS et image Docker non validées.** Téléchargement Server bloqué
-par HTTP 403 / Cloudflare 1010 dans l'environnement de test le 15 octobre 2026.
-Les tests source ne prouvent pas qu'une installation fonctionne.
+**Experimental.** The source tests pass. The Docker build and installation on
+Home Assistant OS are still untested. On October 15, 2026, the server download
+returned HTTP 403 (Cloudflare 1010) on the test machine.
 
-`onboarding: false` par défaut : seul le Server reste actif. Le mode temporaire
-`true` permet la connexion manuelle via l'action administrateur `hassio.app_stdin`.
-Lire [la documentation complète](DOCS.md) avant de l'activer.
+For the first sign-in, follow the [setup guide](DOCS.md). A Home Assistant
+administrator can turn on `onboarding` and use `hassio.app_stdin` to sign in
+and verify the device. Leave `onboarding` off after setup. That's the default,
+and it lets the server run on its own.
 
-Aucun port n'est publié. L'app n'ajoute pas d'entités Home Assistant et ne
-s'installe pas via HACS. Les données et sauvegardes peuvent contenir des secrets.
-La télémétrie Beeper n'a pas de désactivation complète supportée identifiée.
+Install through the Home Assistant app store. HACS doesn't support apps.
+The Beeper API is only reachable inside the container. The app exposes no
+ports, creates no Home Assistant entities and requests no access to the
+host network, Docker or the Home Assistant API.
+
+Protect the app data and backups. They can contain sign-in credentials.
+Beeper may send telemetry, and we haven't found a supported way to turn
+it off completely.

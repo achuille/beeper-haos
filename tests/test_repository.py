@@ -106,7 +106,7 @@ class RepositoryTests(unittest.TestCase):
 
     def test_docs_do_not_imply_verified_installation(self):
         root_readme = (ROOT / 'README.md').read_text()
-        self.assertIn('installation non validée', root_readme)
+        self.assertIn("Installation on Home Assistant OS hasn't been tested", root_readme)
         self.assertIn('403', root_readme)
         docs = (APP / 'DOCS.md').read_text()
         self.assertIn('action: hassio.app_stdin', docs)

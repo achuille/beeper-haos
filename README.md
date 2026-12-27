@@ -1,54 +1,57 @@
-# Beeper Headless pour Home Assistant OS
+# Beeper Headless for Home Assistant OS
 
-App expérimentale amd64 pour héberger le **Beeper Server officiel**, sans interface
-Desktop. Projet indépendant, non affilié à Beeper ou à Home Assistant.
+Run the official Beeper Server on an amd64 Home Assistant OS machine without
+installing Beeper Desktop. The app uses your existing Beeper account. It
+doesn't add Home Assistant entities or need a Home Assistant access token.
 
-**État : source testée, installation non validée.** Le 15 octobre 2026, le
-serveur de téléchargement officiel refuse l'archive Server depuis l'environnement
-de test (HTTP 403 / Cloudflare 1010). Le flux stable confirme pourtant la même
-version 4.3.176. La construction Docker, le démarrage complet, la consommation
-RAM/CPU et l'intégration HAOS restent à valider. Ne pas déployer en production.
+**Installation on Home Assistant OS hasn't been tested.** The source tests
+pass, but the Docker build and full server startup still need testing.
+On October 15, 2026, Beeper's download server blocked the test machine
+(HTTP 403, Cloudflare 1010). The stable feed still listed version 4.3.176
+that day. Keep the app off production systems for now.
 
-## Où l'installer ensuite ?
+## Trying it on a test machine
 
-Ce projet est une **app du magasin Home Assistant** (anciennement add-on),
-[pas une intégration HACS](https://hacs.dev/docs/faq/addons/).
-Le dépôt à ajouter au magasin, une fois la validation terminée, est :
+Add `https://github.com/achuille/beeper-haos` to the Home Assistant app store.
+Home Assistant used to call apps *add-ons*. [HACS doesn't install them](https://hacs.dev/docs/faq/addons/).
 
-`https://github.com/achuille/beeper-haos`
+You'll need a Home Assistant administrator account and a trusted Beeper
+device. Turn on `onboarding` and follow the [sign-in guide](beeper/DOCS.md).
+After verification, turn it off and restart the app.
 
-Il héberge un processus Beeper ; il n'ajoute aucune entité Home Assistant.
-Aucun jeton Home Assistant longue durée n'est nécessaire. L'API Beeper reste
-sur la boucle locale du conteneur et n'est accessible ni au LAN ni à Internet.
+## What runs on your machine
 
-## Sobriété et sécurité
+With onboarding off, Beeper Server replaces the Python launcher. The CLI
+only runs during setup. The app doesn't run a browser, a separate web server or a local
+language model.
 
-Choix de configuration, à confirmer par les essais réels HAOS :
+The Beeper API listens on `127.0.0.1:23373` inside the container. The app
+publishes no ports and requests no host networking, host mounts, extra
+privileges or access to the Home Assistant, Supervisor or Docker APIs.
+Beeper can still [send telemetry](beeper/DOCS.md#telemetry).
 
-- En fonctionnement normal, le lanceur Python se remplace par Beeper Server.
-  Aucun CLI, navigateur, serveur web supplémentaire ou LLM local permanent.
-- Priorité CPU `nice +10`, sans prétendre plafonner RAM ou CPU.
-- Aucun port exposé, réseau hôte, accès HA/Supervisor/Docker, montage hôte ou privilège.
-- Cache Server persistant, versionné et exclu précisément des sauvegardes froides.
-- Cache CLI pré-extrait à la construction ; extraction évitée lors de l'onboarding.
-- Versions, URL et empreintes des archives **et** exécutables épinglées.
+Beeper bundles its own runtimes and can start worker processes. The server
+runs at `nice +10`, which lowers its priority when the CPU is busy. We haven't
+measured CPU or memory use on HAOS yet. Neither has a hard limit.
 
-La somme des tailles logiques observées des exécutables et charges extraites
-est d'environ **1,07 Go**, avant Debian et les données. L'occupation disque réelle
-peut être supérieure : le cache CLI seul occupe environ **424 Mo de blocs**
-sur le filesystem de test pour environ 255 Mo de contenu. Ces chiffres ne mesurent
-ni une image Docker ni la RAM.
-Beeper embarque ses propres runtimes et workers ; « headless » ne signifie pas
-« minuscule ». La télémétrie upstream demeure présente.
+## Disk space and backups
 
-## Documentation
+The executables and unpacked files total about 1.07 GB before Debian and
+account data. Allow extra space for small files. On the test machine, the
+CLI cache alone used 424 MB of disk space for 255 MB of files. The Docker
+image size is still unknown.
 
-- [Utilisation, connexion et sauvegarde](beeper/DOCS.md)
-- [Validation et mesures restant à effectuer](TESTING.md)
-- [Sécurité et confidentialité](SECURITY.md)
-- [Versions, empreintes et observations](beeper/artifacts.json)
-- [Historique](beeper/CHANGELOG.md)
+The Dockerfile unpacks the CLI cache at build time. The server keeps a
+separate cache for each version across restarts. Cold backups skip that
+cache but include your session. [Keep backups private](SECURITY.md).
 
-Le code de ce dépôt est sous [licence MIT](LICENSE). Les composants Beeper gardent
-leurs propres conditions. Aucun binaire, cache ou compte n'est redistribué ici ;
-aucune image contenant Beeper Server n'est publiée. Voir [les notices](NOTICE.md).
+## Project files
+
+- [Pinned versions, download URLs and checksums for archives and executables](beeper/artifacts.json)
+- [Test results and remaining checks](TESTING.md)
+- [Release notes](beeper/CHANGELOG.md)
+
+This project is independent of Beeper and Home Assistant. The [MIT license](LICENSE)
+covers the wrapper. Beeper's software has [its own terms](NOTICE.md).
+The repository contains source only. It includes no Beeper binaries, caches,
+accounts or prebuilt server images.

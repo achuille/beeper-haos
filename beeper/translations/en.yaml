@@ -1,6 +1,7 @@
 configuration:
   onboarding:
-    name: Temporary manual onboarding
+    name: Sign in to Beeper
     description: >-
-      Enable the admin-only stdin controller for email login and device verification.
-      Disable it and restart after setup. Never put credentials in these options.
+      Turn this on so a Home Assistant administrator can sign in by email and
+      verify this device using hassio.app_stdin. Then turn it off and restart
+      the app. Never enter your credentials in these settings.
